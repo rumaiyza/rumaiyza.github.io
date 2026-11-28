@@ -1,72 +1,377 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Rumaiyza Zynab</title>
-  <style>
-    body {
-      background-color: #000;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding-top: 80px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumaiyza Zynab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='64' font-size='50' fill='%2395f356' text-anchor='middle'%3E•◡•%3C/text%3E%3C/svg%3E">
+<!---
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2395f356'/%3E%3Ccircle cx='33' cy='42' r='7' fill='%23237065'/%3E%3Ccircle cx='67' cy='42' r='7' fill='%23237065'/%3E%3Cpath d='M30 62q20 18 40 0' fill='none' stroke='%23237065' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+-->
 
-    .icon {
-      width: 33px;
-      height: 27px;
-      vertical-align: middle;
-      margin-right: 10px;
-    }
+<style>
+  :root {
+    --bg: #a1c791;
+    --blob1: #237065; --blob2: #44b876; --blob3: #95f356; --blob4: #34a760;
+    --blob-opacity: .7;
+    --glass: rgba(255,255,255,.14);
+    --edge: rgba(245,255,240,.75);
+    --glow: rgba(20,70,50,.30);
+    --text: #0f2a1f;
+    --muted: #34503f;
+  }
+  :root[data-theme="dark"] {
+    --bg: #152520;
+    --blob1: #88b178; --blob2: #6dac66; --blob3: #c5f557; --blob4: #bff1ab;
+    --blob-opacity: .5;
+    --glass: rgba(255,255,255,.06);
+    --edge: rgba(215,255,220,.30);
+    --glow: rgba(0,12,6,.55);
+    --text: #eef7ec;
+    --muted: #a8c2a6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--text); overflow-x: hidden;
+    font-family: "Avenir Next", "Nunito", "Segoe UI", system-ui, sans-serif;
+    transition: background .5s;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p { margin: 0; }
 
-    .links-row {
-      display: flex;
-      justify-content: center;
-      gap: 60px; 
-      margin-top: 40px;
-    }
+  /* blobs */
+  .blobs { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+  .blob {
+    position: absolute; border-radius: 50%; will-change: transform;
+    filter: blur(50px); opacity: var(--blob-opacity);
+    transition: translate .6s ease-out;
+  }
+  .b1 { width: 42vmax; height: 42vmax; background: var(--blob1); left: -8vmax; top: -6vmax;
+        animation: f1 26s ease-in-out infinite alternate, morph 9s ease-in-out infinite alternate; }
+  .b2 { width: 36vmax; height: 36vmax; background: var(--blob2); right: -6vmax; top: 10vmax;
+        animation: f2 30s ease-in-out infinite alternate, morph 12s ease-in-out infinite alternate-reverse; }
+  .b3 { width: 40vmax; height: 40vmax; background: var(--blob3); left: 20vmax; bottom: -14vmax;
+        animation: f3 28s ease-in-out infinite alternate, morph 10s ease-in-out infinite alternate; }
+  .b4 { width: 24vmax; height: 24vmax; background: var(--blob4); right: 12vmax; bottom: 4vmax;
+        animation: f4 22s ease-in-out infinite alternate, morph 8s ease-in-out infinite alternate-reverse; }
+  @keyframes f1 { 0% { transform: translate(0,0) scale(1); }       50% { transform: translate(55vw,25vh) scale(1.3); }  100% { transform: translate(25vw,65vh) scale(.9); } }
+  @keyframes f2 { 0% { transform: translate(0,0) scale(1.1); }     50% { transform: translate(-50vw,35vh) scale(.85); } 100% { transform: translate(-20vw,70vh) scale(1.2); } }
+  @keyframes f3 { 0% { transform: translate(0,0) scale(.9); }      50% { transform: translate(40vw,-40vh) scale(1.2); } 100% { transform: translate(-15vw,-70vh) scale(1); } }
+  @keyframes f4 { 0% { transform: translate(0,0) scale(1); }       50% { transform: translate(-60vw,-30vh) scale(1.3); } 100% { transform: translate(-25vw,-60vh) scale(.9); } }
+  @keyframes morph {
+    0%   { border-radius: 50%; }
+    33%  { border-radius: 62% 38% 55% 45% / 45% 60% 40% 55%; }
+    66%  { border-radius: 40% 60% 35% 65% / 58% 42% 62% 38%; }
+    100% { border-radius: 55% 45% 60% 40% / 40% 55% 45% 60%; }
+  }
 
-    .link-item {
-      text-align: center;
-      text-decoration: none;
-      color: #fff;
-      transition: 0.2s;
-    }
+  /* glass */
+  .glass {
+    position: relative;
+    background: linear-gradient(135deg, var(--glass), rgba(255,255,255,.03));
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--edge);
+    box-shadow: inset 0 1.5px 1px rgba(255,255,255,.7), inset 0 -10px 18px rgba(255,255,255,.08), 0 14px 34px var(--glow);
+    color: var(--text);
+  }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-    .link-item:hover {
-      opacity: 0.7;
-    }
+  /* nav + theme toggle */
+  .nav {
+    position: fixed; z-index: 10; top: 18px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 7px; border-radius: 999px;
+  }
+  .nav a { padding: 9px 20px; border-radius: 999px; }
+  .nav a:hover { background: rgba(255,255,255,.22); }
+  .nav a[aria-current="page"] { background: rgba(255,255,255,.3); font-weight: 600; }
+  .toggle {
+    position: fixed; z-index: 10; top: 20px; right: 22px; width: 74px; height: 40px;
+    border: 0; padding: 0; background: none; cursor: pointer;
+  }
+  .toggle .track { position: absolute; inset: 0; border-radius: 999px; }
+  .toggle .icons { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 11px; font-size: 15px; color: var(--muted); }
+  .toggle .knob {
+    position: absolute; top: 5px; left: 5px; width: 30px; height: 30px; border-radius: 50%;
+    transition: translate .35s cubic-bezier(.3,1.4,.5,1);
+  }
+  :root[data-theme="dark"] .toggle .knob { translate: 34px 0; }
 
-    .link-item img {
-      width: 60px;
-      height: 60px;
-      display: block;
-      margin: 0 auto 10px auto;
-    }
+  /* tabs */
+  .tab { position: relative; z-index: 2; animation: fade .4s ease; }
+  .tab[hidden] { display: none; }
+  @keyframes fade { from { opacity: 0; translate: 0 8px; } }
 
-    .link-item span {
-      font-size: 18px;
-    }
-  </style>
+  /* home */
+  #home { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 100px 5vw 90px; text-align: center; }
+  #home[hidden] { display: none; }
+  .drag { cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none; }
+  .drag.held { cursor: grabbing; z-index: 8; }
+  .intro { max-width: 700px; padding: 26px 40px; border-radius: 64px; }
+  .intro h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.02em; margin-bottom: .4rem; }
+  .intro p { color: var(--muted); line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .pill { padding: 13px 30px; border-radius: 999px; }
+  .circle { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 4px; font-size: .8rem; }
+  .circle svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .circle b { font-size: 1.5rem; line-height: 30px; }
+
+  /* lens + hidden symbols */
+  .lens {
+    position: fixed; z-index: 7; left: 10vw; top: 38vh; width: 200px; height: 200px; border-radius: 50%;
+    display: grid; place-items: center; font-size: .85rem; color: var(--muted);
+  }
+  .symbols {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle var(--lr, 100px) at var(--lx, -999px) var(--ly, -999px), #000 97%, transparent 100%);
+    mask-image: radial-gradient(circle var(--lr, 100px) at var(--lx, -999px) var(--ly, -999px), #000 97%, transparent 100%);
+  }
+  .symbols span { position: absolute; font-size: 2.6rem; }
+  .ribbon {
+    position: fixed; z-index: 9; bottom: 16px; left: 50%; transform: translateX(-50%);
+    padding: 10px 22px; border-radius: 999px; font-size: .85rem; color: var(--muted); text-align: center; width: max-content; max-width: 92vw;
+  }
+
+  /* projects + experience */
+  .page { max-width: 820px; margin: 0 auto; padding: 120px 5vw 80px; }
+  .page > h2 { font-size: 2rem; letter-spacing: -.02em; }
+  .page > .hint { color: var(--muted); margin: .4rem 0 1.6rem; }
+  .stack { display: grid; gap: 22px; }
+  .proj { min-height: 190px; border-radius: 30px; overflow: hidden; }
+  .proj .body { padding: 26px 28px; }
+  .proj h3, .xp h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .proj p { color: var(--muted); line-height: 1.5; max-width: 52ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tags i { font-style: normal; font-size: .78rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.22); }
+  .shot {
+    position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 600;
+    background: linear-gradient(135deg, var(--blob1), var(--blob3)) center / cover;
+    clip-path: inset(0 calc(100% - var(--x, 0%)) 0 0);
+  }
+  .handle { position: absolute; top: 0; bottom: 0; left: clamp(22px, var(--x, 0%), calc(100% - 22px)); width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; }
+  .handle::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--edge); }
+  .handle::after {
+    content: "⇆"; position: absolute; left: 5px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(255,255,255,.35); border: 1px solid var(--edge); color: var(--text);
+    box-shadow: 0 6px 16px var(--glow);
+  }
+  .xp { border-radius: 30px; padding: 26px 28px; }
+  .xp .meta { color: var(--muted); font-size: .9rem; margin-bottom: .7rem; }
+  .xp ul { margin: 0; padding-left: 1.1rem; line-height: 1.55; }
+  .xp li + li { margin-top: .4rem; }
+
+  @media (max-width: 640px) {
+    .nav { top: 68px; } .nav a { padding: 8px 14px; }
+    .page { padding-top: 140px; } #home { padding-top: 130px; }
+    .lens { width: 150px; height: 150px; }
+    .intro { padding: 22px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .blob, .tab { animation: none; } .blob { transition: none; } }
+</style>
 </head>
-
 <body>
-  <h1>Rumaiyza Zynab</h1>
-  <p>Computer Science and Engineering Graduate | 2026</p>
-  <br>
-  <p>Exploring computer vision, environmental intelligence, and human-centred AI</p>
-  <br>
-  
-  <p><img src="email.png" class="icon"> rumaiyza.zynab@gmail.com</p>
-  <p><img src="phone.png" class="icon"> 050 613 6234</p>
-  <p><img src="https://cdn-icons-png.flaticon.com/512/9668/9668873.png" class="icon"> Abu Dhabi, UAE</p>
 
-  <div class="links-row">
-    <a class="link-item" href="https://linkedin.com/in/rumaiyza" target="_blank">
-      <img src="linkedin.png"><span>LinkedIn</span></a>
-    <a class="link-item" href="https://github.com/rumaiyza" target="_blank">
-      <img src="github.png"><span>Github</span></a>
-    <a class="link-item" href="https://raw.githubusercontent.com/rumaiyza/links/main/Rumaiyza%20Zynab-Resume.pdf" target="_blank">
-      <img src="https://cdn-icons-png.flaticon.com/512/1251/1251847.png"><span>Resume</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="filters"></defs></svg>
+
+<div class="blobs" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+
+<nav class="nav glass refract" data-scale="40" aria-label="Main">
+  <a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+</nav>
+
+<button class="toggle" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+  <span class="track glass refract" data-scale="30"></span>
+  <span class="icons" aria-hidden="true"><span>🌤</span><span>⋆☾*</span></span>
+  <span class="knob glass refract" data-scale="25"></span>
+</button>
+
+<main id="home" class="tab">
+  <div class="intro glass refract drag" data-scale="40">
+    <h1>Rumaiyza Zynab</h1>
+    <p>Exploring computer vision, environmental intelligence, and human-centred AI</p>
   </div>
+  <div class="row">
+    <a class="pill glass refract drag" data-scale="30" href="mailto:rumaiyza.zynab@gmail.com" draggable="false">rumaiyza.zynab@gmail.com</a>
+    <a class="pill glass refract drag" data-scale="30" href="tel:+971506136234" draggable="false">050 613 6234</a>
+    <div class="pill glass refract drag" data-scale="30">Abu Dhabi, UAE</div>
+  </div>
+  <div class="row">
+    <a class="circle glass refract drag" data-scale="50" href="https://linkedin.com/in/rumaiyza" target="_blank" rel="noopener" draggable="false"><b>in</b>LinkedIn</a>
+    <a class="circle glass refract drag" data-scale="50" href="https://github.com/rumaiyza" target="_blank" rel="noopener" draggable="false">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="8.5" r="2.5"/><path d="M6 8v8M18 11c0 4-7 3-12 6.5"/></svg>GitHub</a>
+    <a class="circle glass refract drag" data-scale="50" href="resume.pdf" download draggable="false">
+      <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Resume</a>
+  </div>
+
+  <div class="symbols" id="symbols" aria-hidden="true">
+    <span style="left:8%;top:18%">👁️</span><span style="left:78%;top:14%">🌿</span>
+    <span style="left:88%;top:52%">🛰️</span><span style="left:16%;top:66%">🧠</span>
+    <span style="left:46%;top:84%">🌍</span><span style="left:30%;top:10%">🐾</span>
+    <span style="left:64%;top:70%">✨</span>
+  </div>
+  <div class="lens glass refract drag" id="lens" data-scale="90" tabindex="0" role="img" aria-label="Draggable glass lens">drag me</div>
+  <div class="ribbon glass refract">Drag the lens around to find what I’m into · Real refraction needs Chrome or Edge, other browsers show frosted glass</div>
+</main>
+
+<section id="projects" class="tab" hidden>
+  <div class="page">
+    <h2>Projects</h2>
+    <p class="hint">Drag the handle across a card to peek at the screenshot underneath.</p>
+    <div class="stack" id="projectList"></div>
+  </div>
+</section>
+
+<section id="experience" class="tab" hidden>
+  <div class="page">
+    <h2>Experience</h2>
+    <p class="hint">&nbsp;</p>
+    <div class="stack">
+      <article class="xp glass refract" data-scale="30">
+        <h3>AI &amp; Computer Vision Intern</h3>
+        <div class="meta">Gibraltar Technologies · October 2026</div>
+        <ul>
+          <li>Developed an AI-powered business card processing system integrating OCR, NLP, and database management, with human-in-the-loop validation and role-based authorisation.</li>
+          <li>Building an agentic personal executive assistant that summarises emails and manages calendar events.</li>
+        </ul>
+      </article>
+      <article class="xp glass refract" data-scale="30">
+        <h3>Machine Learning Intern</h3>
+        <div class="meta">Arvat Tech · Summer 2025</div>
+        <ul>
+          <li>Processed large-scale environmental satellite datasets to extract vegetation trends.</li>
+          <li>Integrated machine learning workflow hooks and collaborated remotely to meet project milestones.</li>
+        </ul>
+      </article>
+      <!-- Volunteering inshallah
+      <article class="xp glass refract" data-scale="30">
+        <h3>Volunteer role title</h3>
+        <div class="meta">Organisation · Dates</div>
+        <ul><li>What you did.</li></ul>
+      </article>
+      -->
+    </div>
+  </div>
+</section>
+
+<script>
+  
+  const PROJECTS = [
+    { title: "Food Transparency and Analytics Platform", img: "",
+      desc: "A platform that uses computer vision and rule-based natural language processing to make food information clearer.",
+      tags: ["Computer vision", "Rule-based NLP"] },
+    { title: "Vegetation Trends Visualisation System", img: "",
+      desc: "A visualisation system for vegetation trends built on remote sensing and satellite data.",
+      tags: ["Remote sensing", "Satellite data"] },
+    { title: "American Sign Language Interpreter", img: "",
+      desc: "An interpreter for American Sign Language using computer vision and pose estimation.",
+      tags: ["Computer vision", "Pose estimation"] },
+    { title: "Web-Based Notes App", img: "",
+      desc: "A notes app with a JavaScript front end and Python–MySQL connectivity.",
+      tags: ["JavaScript", "HTML", "CSS", "Python", "MySQL"] }
+  ];
+  document.getElementById('projectList').innerHTML = PROJECTS.map(p => `
+    <article class="proj glass refract" data-scale="30">
+      <div class="body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tags">${p.tags.map(t => `<i>${t}</i>`).join('')}</div></div>
+      <div class="shot" ${p.img ? `style="background-image:url('${p.img}')"` : ''}>${p.img ? '' : 'Screenshot goes here'}</div>
+      <div class="handle" role="slider" tabindex="0" aria-label="Reveal screenshot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    </article>`).join('');
+
+  document.querySelectorAll('.proj').forEach(card => {
+    const h = card.querySelector('.handle'); let on = false, pct = 0;
+    const set = v => { pct = Math.max(0, Math.min(100, v)); card.style.setProperty('--x', pct + '%'); h.setAttribute('aria-valuenow', Math.round(pct)); };
+    h.addEventListener('pointerdown', e => { on = true; h.setPointerCapture(e.pointerId); });
+    h.addEventListener('pointermove', e => { if (!on) return; const r = card.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); });
+    h.addEventListener('pointerup', () => on = false);
+    h.addEventListener('keydown', e => { if (e.key === 'ArrowRight') set(pct + 5); if (e.key === 'ArrowLeft') set(pct - 5); });
+    set(0);
+  });
+
+  //  Refraction (Chromium only) 
+  const isChromium = /Chrome|Chromium|Edg\//.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
+  const defs = document.getElementById('filters'), SVGNS = 'http://www.w3.org/2000/svg';
+  let count = 0;
+  function makeMap(w, h, r, d) {
+    const svg = `<svg xmlns="${SVGNS}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>
+      <linearGradient id="x" x1="100%" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0000"/><stop offset="1" stop-color="red"/></linearGradient>
+      <linearGradient id="y" x1="0" y1="0" x2="0" y2="100%"><stop offset="0" stop-color="#0000"/><stop offset="1" stop-color="blue"/></linearGradient></defs>
+      <rect width="${w}" height="${h}" fill="black"/>
+      <rect width="${w}" height="${h}" rx="${r}" fill="url(#x)"/>
+      <rect width="${w}" height="${h}" rx="${r}" fill="url(#y)" style="mix-blend-mode:difference"/>
+      <rect x="${d}" y="${d}" width="${w - 2 * d}" height="${h - 2 * d}" rx="${r}" fill="hsl(0 0% 50% / .93)" style="filter:blur(${d * .9}px)"/></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function setupRefraction(el) {
+    const id = 'lg' + count++, f = document.createElementNS(SVGNS, 'filter');
+    f.setAttribute('id', id); f.setAttribute('color-interpolation-filters', 'sRGB');
+    ['x', 'y'].forEach(a => f.setAttribute(a, '0')); f.setAttribute('width', '100%'); f.setAttribute('height', '100%');
+    f.innerHTML = `<feImage result="map" x="0" y="0" preserveAspectRatio="none"/><feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="soft"/><feDisplacementMap in="soft" in2="map" xChannelSelector="R" yChannelSelector="B"/>`;
+    const disp = f.querySelector('feDisplacementMap'), img = f.querySelector('feImage');
+    defs.appendChild(f);
+    const update = () => {
+      const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h) return;
+      const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+      img.setAttribute('width', w); img.setAttribute('height', h);
+      img.setAttribute('href', makeMap(w, h, r, Math.max(6, Math.min(w, h) * .12)));
+      disp.setAttribute('scale', el.dataset.scale || 50);
+      el.style.webkitBackdropFilter = el.style.backdropFilter = `url(#${id}) blur(3px) saturate(170%) brightness(1.05)`;
+    };
+    new ResizeObserver(update).observe(el); update();
+  }
+  if (isChromium) document.querySelectorAll('.refract').forEach(setupRefraction);
+
+  //  Tabs 
+  const lens = document.getElementById('lens'), sym = document.getElementById('symbols');
+  function placeLens() {
+    const b = lens.getBoundingClientRect(); if (!b.width) return;
+    sym.style.setProperty('--lx', b.left + b.width / 2 + 'px');
+    sym.style.setProperty('--ly', b.top + b.height / 2 + 'px');
+    sym.style.setProperty('--lr', b.width / 2 + 'px');
+  }
+  const tabs = [...document.querySelectorAll('.tab')];
+  function route() {
+    const n = (location.hash || '#home').slice(1), t = tabs.some(x => x.id === n) ? n : 'home';
+    tabs.forEach(x => x.hidden = x.id !== t);
+    document.querySelectorAll('.nav a').forEach(a => a.getAttribute('href') === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0); placeLens();
+  }
+  addEventListener('hashchange', route); addEventListener('resize', placeLens); route();
+
+  //  Theme switch 
+  const root = document.documentElement, sw = document.getElementById('theme');
+  function setTheme(t) { root.dataset.theme = t; sw.setAttribute('aria-checked', t === 'dark'); }
+  setTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  sw.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  //  Blobs follow the cursor 
+  const blobs = document.querySelectorAll('.blob');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      blobs.forEach((b, i) => b.style.translate = `${x * (i + 1) * 70}px ${y * (i + 1) * 70}px`);
+    });
+  }
+
+  //  Draggables 
+  function makeDraggable(el, onMove) {
+    let x = 0, y = 0, sx = 0, sy = 0, px = 0, py = 0, on = false, moved = false;
+    el.addEventListener('pointerdown', e => {
+      on = true; moved = false; px = e.clientX; py = e.clientY; sx = e.clientX - x; sy = e.clientY - y;
+      el.setPointerCapture(e.pointerId); el.classList.add('held');
+    });
+    el.addEventListener('pointermove', e => {
+      if (!on) return;
+      if (Math.hypot(e.clientX - px, e.clientY - py) > 5) moved = true;
+      x = e.clientX - sx; y = e.clientY - sy; el.style.translate = `${x}px ${y}px`;
+      if (onMove) onMove();
+    });
+    const end = () => { on = false; el.classList.remove('held'); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+  document.querySelectorAll('.drag').forEach(el => makeDraggable(el, el === lens ? placeLens : null));
+</script>
 </body>
 </html>
