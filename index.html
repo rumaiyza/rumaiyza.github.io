@@ -139,7 +139,7 @@
   .page > .hint { color: var(--muted); margin: .4rem 0 1.6rem; }
   .stack { display: grid; gap: 22px; }
   .proj { min-height: 190px; border-radius: 30px; overflow: hidden; }
-  .proj .body { padding: 26px 28px; }
+  .proj .body { padding: 26px 28px 26px 56px; }
   .proj h3, .xp h3 { font-size: 1.15rem; margin-bottom: .4rem; }
   .proj p { color: var(--muted); line-height: 1.5; max-width: 52ch; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -275,7 +275,13 @@
       tags: ["Computer vision", "Pose estimation"] },
     { title: "Web-Based Notes App", img: "",
       desc: "A notes app with a JavaScript front end and Python–MySQL connectivity.",
-      tags: ["JavaScript", "HTML", "CSS", "Python", "MySQL"] }
+      tags: ["JavaScript", "HTML", "CSS", "Python", "MySQL"] },
+    { title: "Virtual Keyboard", img: "",
+      desc: "An elementary browser-based musical instrument that enabes a user to play notes with mouse clicks or their computer keyboard, with volume controls and simple music guides.",
+      tags: ["HTML", "CSS", "JavaScript"] },
+    { title: "Colour Dropper Extension", img: "",
+      desc: "A Chrome extension to pick colours from any webpage with an eyedropper, then list their hex codes and copy them to clipboard.",
+      tags: ["Chrome extension", "JavaScript", "HTML", "CSS"] }
   ];
   document.getElementById('projectList').innerHTML = PROJECTS.map(p => `
     <article class="proj glass refract" data-scale="30">
