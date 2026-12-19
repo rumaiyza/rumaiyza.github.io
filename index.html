@@ -149,6 +149,7 @@
     background: linear-gradient(135deg, var(--blob1), var(--blob3)) center / cover;
     clip-path: inset(0 calc(100% - var(--x, 0%)) 0 0);
   }
+  .shot video, .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .handle { position: absolute; top: 0; bottom: 0; left: clamp(22px, var(--x, 0%), calc(100% - 22px)); width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; }
   .handle::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--edge); }
   .handle::after {
@@ -262,33 +263,43 @@
 </section>
 
 <script>
-  // url in img: "" inshallah
   const PROJECTS = [
-    { title: "Food Transparency and Analytics Platform", img: "",
-      desc: "A platform that uses computer vision and rule-based natural language processing to make food information clearer.",
-      tags: ["Computer vision", "Rule-based NLP"] },
-    { title: "Vegetation Trends Visualisation System", img: "",
-      desc: "A visualisation system for vegetation trends built on remote sensing and satellite data.",
-      tags: ["Remote sensing", "Satellite data"] },
-    { title: "American Sign Language Interpreter", img: "",
-      desc: "An interpreter for American Sign Language using computer vision and pose estimation.",
-      tags: ["Computer vision", "Pose estimation"] },
-    { title: "Web-Based Notes App", img: "",
-      desc: "A notes app with a JavaScript front end and Python–MySQL connectivity.",
-      tags: ["JavaScript", "HTML", "CSS", "Python", "MySQL"] },
-    { title: "Virtual Keyboard", img: "",
-      desc: "An elementary browser-based musical instrument that enabes a user to play notes with mouse clicks or their computer keyboard, with volume controls and simple music guides.",
-      tags: ["HTML", "CSS", "JavaScript"] },
-    { title: "Colour Dropper Extension", img: "",
-      desc: "A Chrome extension to pick colours from any webpage with an eyedropper, then list their hex codes and copy them to clipboard.",
-      tags: ["Chrome extension", "JavaScript", "HTML", "CSS"] }
-  ];
-  document.getElementById('projectList').innerHTML = PROJECTS.map(p => `
-    <article class="proj glass refract" data-scale="30">
-      <div class="body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tags">${p.tags.map(t => `<i>${t}</i>`).join('')}</div></div>
-      <div class="shot" ${p.img ? `style="background-image:url('${p.img}')"` : ''}>${p.img ? '' : 'Screenshot goes here'}</div>
-      <div class="handle" role="slider" tabindex="0" aria-label="Reveal screenshot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-    </article>`).join('');
+  { title: "Food Transparency and Analytics Platform", video: "spoonbearer.mp4",
+    desc: "A platform that uses computer vision and rule-based natural language processing to make food information clearer.",
+    tags: ["Computer vision", "Rule-based NLP"] },
+  { title: "Vegetation Trends Visualisation System", video: "trace.mp4",
+    desc: "A visualisation system for vegetation trends built on remote sensing and satellite data.",
+    tags: ["Remote sensing", "Satellite data"] },
+  { title: "American Sign Language Interpreter", video: "medius.mp4",
+    desc: "An interpreter for American Sign Language using computer vision and pose estimation.",
+    tags: ["Computer vision", "Pose estimation"] },
+  { title: "Web-Based Notes App", img: "papertrail.png",
+    desc: "A notes app with a JavaScript front end and Python–MySQL connectivity.",
+    tags: ["JavaScript", "HTML", "CSS", "Python", "MySQL"] },
+  { title: "Virtual Keyboard", img: "sonata.png",
+    desc: "An elementary browser-based musical instrument that enables a user to play notes with mouse clicks or their computer keyboard, with volume controls and simple music guides.",
+    tags: ["HTML", "CSS", "JavaScript"] },
+  { title: "Colour Dropper Extension", img: "chromatica.png",
+    desc: "A Chrome extension to pick colours from any webpage with an eyedropper, then list their hex codes and copy them to clipboard.",
+    tags: ["Chrome extension", "JavaScript", "HTML", "CSS"] }
+];
+
+const mediaFor = p => p.video
+  ? `<video src="visual_aid/${p.video}" autoplay muted loop playsinline preload="metadata"></video>`
+  : p.img
+    ? `<img src="visual_aid/${p.img}" alt="${p.title} screenshot">`
+    : 'Visual aid goes here';
+
+document.getElementById('projectList').innerHTML = PROJECTS.map(p => `
+  <article class="proj glass refract" data-scale="30">
+    <div class="body">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="tags">${p.tags.map(t => `<i>${t}</i>`).join('')}</div>
+    </div>
+    <div class="shot">${mediaFor(p)}</div>
+    <div class="handle" role="slider" tabindex="0" aria-label="Reveal visual aid" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  </article>`).join('');
 
   document.querySelectorAll('.proj').forEach(card => {
     const h = card.querySelector('.handle'); let on = false, pct = 0;
